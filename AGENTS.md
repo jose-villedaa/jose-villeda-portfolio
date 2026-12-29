@@ -1,6 +1,8 @@
 ## Development
 
-When starting the dev server, use background mode:
+This is a Turborepo monorepo. The Astro site lives in `apps/web`, Storybook in `apps/docs`, and the design system in `packages/design-system`.
+
+When starting the Astro dev server, run it from `apps/web` in background mode:
 
 ```
 astro dev --background
