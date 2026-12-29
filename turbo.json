@@ -1,0 +1,9 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "topo": { "dependsOn": ["^topo"] },
+    "build": { "dependsOn": ["topo"], "outputs": ["dist/**", "storybook-static/**"] },
+    "check-types": { "dependsOn": ["topo"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}
