@@ -1,4 +1,39 @@
+/* Archivo generado desde tokens.json. No editar a mano: pnpm build:tokens */
 @theme {
-  --color-accent: #34d399;
-  --color-on-accent: #022c22;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+
+  --color-neutral-50: #f8f8f6;
+  --color-neutral-100: #efefec;
+  --color-neutral-200: #e6e6e2;
+  --color-neutral-400: #a3a39d;
+  --color-neutral-600: #6f6f6a;
+  --color-neutral-800: #33332f;
+  --color-neutral-950: #161614;
+  --color-background: var(--color-neutral-50);
+  --color-foreground: var(--color-neutral-950);
+  --color-muted: var(--color-neutral-600);
+  --color-line: var(--color-neutral-200);
+  --color-foreground-hover: var(--color-neutral-800);
+  --color-surface: var(--color-neutral-100);
+
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-title: 22px;
+  --text-title--line-height: 28px;
+  --text-display: clamp(3.5rem, 11vw, 10rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.03em;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: var(--color-neutral-950);
+  --color-foreground: var(--color-neutral-50);
+  --color-muted: var(--color-neutral-400);
+  --color-line: var(--color-neutral-800);
+  --color-foreground-hover: var(--color-neutral-200);
+  --color-surface: var(--color-neutral-800);
 }
