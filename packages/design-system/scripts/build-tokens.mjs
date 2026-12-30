@@ -1,4 +1,4 @@
-// Genera src/tokens.css a partir de src/tokens.json.
+// Generates src/tokens.css from src/tokens.json.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const source = new URL("../src/tokens.json", import.meta.url);
@@ -28,10 +28,10 @@ const dark = Object.entries(JSON.parse(readFileSync(source, "utf8")).color)
 
 writeFileSync(
 	target,
-	`/* Archivo generado desde tokens.json. No editar a mano: pnpm build:tokens */\n@theme {\n${groups.join("\n\n")}\n}\n\n[data-theme="dark"] {\n  color-scheme: dark;\n\n${dark}\n}\n`,
+	`/* Generated from tokens.json. Do not edit by hand: pnpm build:tokens */\n@theme {\n${groups.join("\n\n")}\n}\n\n[data-theme="dark"] {\n  color-scheme: dark;\n\n${dark}\n}\n`,
 );
 
-// Versión para importar como variables en Figma: color como objeto sRGB y una sola fuente.
+// Variant for importing as Figma variables: sRGB color objects and a single font.
 const toFigmaColor = (hex) => ({
 	colorSpace: "srgb",
 	components: [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255),

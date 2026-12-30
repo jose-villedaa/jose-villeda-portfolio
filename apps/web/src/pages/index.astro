@@ -1,15 +1,19 @@
 ---
 import { Header } from "@portfolio/design-system/header";
+import { SectionHeading } from "@portfolio/design-system/section-heading";
 import "../styles/global.css";
 
-// Anclas provisionales hasta que existan las secciones.
 const links = [
 	{ label: "Work", href: "#work" },
 	{ label: "About", href: "#about" },
 	{ label: "Contact", href: "#contact" },
 ];
 
-// Retícula suiza: 4 columnas en móvil y 12 en escritorio.
+const title = [
+	{ word: "Software", italic: false },
+	{ word: "Engineer.", italic: true },
+];
+
 const grid = "grid grid-cols-4 gap-x-4 px-4 md:grid-cols-12";
 ---
 
@@ -20,9 +24,8 @@ const grid = "grid grid-cols-4 gap-x-4 px-4 md:grid-cols-12";
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Jose Villeda · Portfolio</title>
+		<title>Jose Villeda · Software Engineer</title>
 		<script is:inline>
-			// Antes de pintar: tema guardado o, si no hay, el del sistema.
 			(() => {
 				let saved = null;
 				try {
@@ -39,20 +42,23 @@ const grid = "grid grid-cols-4 gap-x-4 px-4 md:grid-cols-12";
 		<main class="flex min-h-svh flex-col pt-20 pb-4">
 			<div class:list={[grid, "flex-1 content-center gap-y-8 py-16"]}>
 				<h1 class="col-span-4 text-display md:col-span-10">
-					Design and code, <em>carefully made.</em>
+					{title.map(({ word, italic }, i) => (
+						<Fragment>
+							<span class:list={["reveal inline-block", italic && "italic"]} style={`--i: ${i}`}>{word}</span>{" "}
+						</Fragment>
+					))}
 				</h1>
-				<p class="col-span-4 text-title text-muted md:col-span-5">
-					Interfaces, systems and experiments. Portfolio coming soon.
+				<p class="reveal col-span-4 text-title text-muted md:col-span-5" style="--i: 2">
+					Turning ideas into well-crafted web applications.
 				</p>
 			</div>
-
-			<footer class:list={[grid, "text-small text-muted"]}>
-				<p class="col-span-2 md:col-span-6">Jose Villeda</p>
-				<p class="col-span-2 text-right md:col-span-6">{new Date().getFullYear()}</p>
-			</footer>
 		</main>
 
-		<!-- Guía de columnas: se muestra u oculta con la tecla G -->
+		<section id="work" aria-labelledby="work-title">
+			<SectionHeading id="work-title" number="01" title="Work." description="Selected experience and projects" />
+		</section>
+
+		<!-- Column guide: toggle with the G key -->
 		<div id="grid-guide" hidden aria-hidden="true" class:list={[grid, "pointer-events-none fixed inset-0 z-50"]}>
 			{Array.from({ length: 12 }, (_, i) => (
 				<div class:list={["bg-foreground/5", i > 3 && "hidden md:block"]} />
@@ -65,11 +71,29 @@ const grid = "grid grid-cols-4 gap-x-4 px-4 md:grid-cols-12";
 
 				const root = document.documentElement;
 				const theme = root.dataset.theme === "dark" ? "light" : "dark";
-				root.dataset.theme = theme;
-				try {
-					localStorage.setItem("theme", theme);
-				} catch {}
+				const apply = () => {
+					root.dataset.theme = theme;
+					try {
+						localStorage.setItem("theme", theme);
+					} catch {}
+				};
+
+				const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+				if (still || !document.startViewTransition) apply();
+				else document.startViewTransition(apply);
 			});
+
+			// Replays in both scroll directions.
+			const observer = new IntersectionObserver(
+				(entries) => {
+					for (const { target, isIntersecting, boundingClientRect } of entries) {
+						const hidden = boundingClientRect.top < 0 ? "hidden-above" : "hidden";
+						(target as HTMLElement).dataset.reveal = isIntersecting ? "visible" : hidden;
+					}
+				},
+				{ rootMargin: "-10% 0px" },
+			);
+			document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
 
 			const guide = document.getElementById("grid-guide");
 			document.addEventListener("keydown", (event) => {

@@ -1,1 +1,42 @@
 @import "@portfolio/design-system/styles.css";
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	/* Section headings: the hidden state is only ever set by script. */
+	[data-reveal="visible"] [data-reveal-item] {
+		transition:
+			opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+			translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition-delay: calc(var(--i, 0) * 80ms);
+	}
+
+	[data-reveal^="hidden"] [data-reveal-item] {
+		opacity: 0;
+		translate: 0 1rem;
+	}
+
+	/* Left through the top of the screen, so it comes back from above. */
+	[data-reveal="hidden-above"] [data-reveal-item] {
+		translate: 0 -1rem;
+	}
+
+	.reveal {
+		animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+		animation-delay: calc(var(--i, 0) * 80ms);
+	}
+
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			translate: 0 0.25em;
+		}
+	}
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.35s;
+}
